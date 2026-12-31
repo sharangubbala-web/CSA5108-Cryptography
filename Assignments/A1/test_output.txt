@@ -1,0 +1,78 @@
+Python 3.12.3 | numpy 2.5.4 | mono key DKQXUZHRNPOVAJBLEYTSFWCGIM
+
+== A. Correctness: decrypt(encrypt(m)) == m ==
+2555/2555 passed (11 named cases and 500 random strings, 5 schemes)
+
+== B. Timing, identical letter plaintexts (ms: encrypt / decrypt) ==
+   100 Monoalphabetic     0.003    0.002
+   100 Vigenere           0.051    0.037
+   100 Hill               0.035    0.049
+   100 Columnar           0.005    0.006
+   100 Product            0.006    0.007
+  1000 Monoalphabetic     0.003    0.003
+  1000 Vigenere           0.308    0.323
+  1000 Hill               0.230    0.210
+  1000 Columnar           0.006    0.018
+  1000 Product            0.007    0.019
+ 10000 Monoalphabetic     0.008    0.009
+ 10000 Vigenere           3.180    3.337
+ 10000 Hill               1.976    1.938
+ 10000 Columnar           0.016    0.117
+ 10000 Product            0.021    0.145
+100000 Monoalphabetic     0.064    0.078
+100000 Vigenere          31.868   33.757
+100000 Hill              20.073   19.929
+100000 Columnar           0.095    1.199
+100000 Product            0.147    1.249
+
+== C. Cryptanalysis: % of plaintext letters recovered (seconds) ==
+   100 Monoalphabetic           0.0  (0.2s)
+   100 Vigenere                 4.0  (0.0s)
+   100 Hill (KPA, 30 known)   100.0  (0.0s)
+   100 Columnar               100.0  (1.1s)
+   100 Product, mono attack     5.0  (0.2s)
+   100 Product, two-stage       6.0  (1.6s)
+  1000 Monoalphabetic         100.0  (1.9s)
+  1000 Vigenere               100.0  (0.0s)
+  1000 Hill (KPA, 30 known)   100.0  (0.0s)
+  1000 Columnar               100.0  (2.9s)
+  1000 Product, mono attack     7.1  (1.6s)
+  1000 Product, two-stage     100.0  (14.3s)
+ 10000 Monoalphabetic         100.0  (5.2s)
+ 10000 Vigenere               100.0  (0.1s)
+ 10000 Hill (KPA, 30 known)   100.0  (0.0s)
+ 10000 Columnar               100.0  (3.0s)
+ 10000 Product, mono attack     6.0  (4.7s)
+ 10000 Product, two-stage     100.0  (38.0s)
+100000 Monoalphabetic         100.0  (5.2s)
+100000 Vigenere               100.0  (0.1s)
+100000 Hill (KPA, 30 known)   100.0  (0.0s)
+100000 Columnar               100.0  (2.9s)
+100000 Product, mono attack     6.1  (5.0s)
+100000 Product, two-stage     100.0  (38.1s)
+
+== D. Frequency and structure evidence (1000 letters) ==
+Plain          IoC 0.0614  digram IoC 0.0068  top counts [111, 85, 82, 81, 73]  top letter E
+Substitution   IoC 0.0614  digram IoC 0.0068  top counts [111, 85, 82, 81, 73]  top letter U
+Transposition  IoC 0.0614  digram IoC 0.0051  top counts [111, 85, 82, 81, 73]  top letter E
+Product        IoC 0.0614  digram IoC 0.0051  top counts [111, 85, 82, 81, 73]  top letter U
+one-letter change -> 1 ciphertext letter(s) differ: Monoalphabetic
+one-letter change -> 1 ciphertext letter(s) differ: Vigenere
+one-letter change -> 3 ciphertext letter(s) differ: Hill
+one-letter change -> 1 ciphertext letter(s) differ: Columnar
+one-letter change -> 1 ciphertext letter(s) differ: Product
+
+== E. Steganography ==
+encrypt-then-embed round trip: True | report chars 62 payload bytes 178
+capacity bytes (background only): 18461 | whole image: 32768
+PSNR 73.71 dB | changed pixels 726 | max change 1 | changed diagnostic pixels 0
+full background: PSNR 53.64 dB, changed diagnostic pixels 0
+whole-image LSB for comparison: PSNR 51.13 dB, changed diagnostic pixels 57285
+chi-square p on background, cover: 0.0000
+chi-square p on background, short report: 0.0000
+chi-square p on background, full background: 0.8728
+PNG lossless: True
+JPEG 95: False
+JPEG 75: False
+brightness +1: False
+crop 8 pixels: False
